@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Financial Control</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="organiza.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-content">
+            <span class="logo">financial control</span>
+            <button id="toggleDark" class="theme-toggle">🌙 Tema Escuro</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-card income">
+                <small>Ganhos</small>
+                <h3 id="valorSalario">R$ 0,00</h3>
+            </div>
+            <div class="stat-card expenses">
+                <small>Despesas</small>
+                <h3 id="totalGastos">R$ 0,00</h3>
+            </div>
+        </div>
+
+        <div class="budget-card">
+            <div class="budget-info">
+                <span>Saldo: <strong id="saldoRestante">R$ 0,00</strong></span>
+                <span id="porcentagemGasto">0%</span>
+            </div>
+            <div class="progress-bar">
+                <div id="progress-fill"></div>
+            </div>
+        </div>
+
+        <div class="charts-grid">
+            <canvas id="graficoBarras"></canvas>
+        </div>
+
+        <div style="display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap;">
+            <input type="month" id="filtroMes" class="input-field" style="flex: 1; margin: 0;">
+            <button id="btnExportar" class="btn btn-export" style="flex: 1; margin: 0;">Exportar CSV</button>
+        </div>
+
+        <div class="history-card">
+            <h3>Movimentações</h3>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Descrição</th>
+                            <th>Valor</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="listaTransacoes"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <button id="btnAdd" class="fab">+</button>
+
+    <div id="modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Novo Registro</h3>
+            <select id="tipoTransacao" class="input-field">
+                <option value="salario">Salário (Ganho)</option>
+                <option value="fixo">Gasto Fixo</option>
+                <option value="variavel">Gasto Variável</option>
+            </select>
+            <input type="text" id="descricao" class="input-field" placeholder="Descrição">
+            <input type="text" id="categoriaTransacao" class="input-field" placeholder="Categoria">
+            <input type="number" id="valor" class="input-field" placeholder="Valor (R$)">
+            <input type="date" id="dataTransacao" class="input-field">
+            
+            <button id="salvar" class="btn btn-save">Guardar Registro</button>
+            <button id="fechar" class="btn btn-cancel">Cancelar</button>
+        </div>
+    </div>
+
+    <script src="organiza.js"></script>
+</body>
+</html>

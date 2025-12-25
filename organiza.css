@@ -1,0 +1,128 @@
+:root {
+    --primary: #6366f1;
+    --success: #10b981;
+    --danger: #f43f5e;
+    --warning: #f59e0b;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+}
+
+body.dark {
+    --bg: #020617;
+    --card: #1e293b;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --border: #334155;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+body { background-color: var(--bg); color: var(--text-main); transition: 0.3s; padding-bottom: 50px; }
+
+/* NAVBAR FLEXÍVEL */
+.navbar { 
+    background: var(--card); 
+    padding: 1rem 0; 
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-content { 
+    max-width: 900px; 
+    margin: 0 auto; 
+    padding: 0 20px;
+    display: flex; 
+    justify-content: space-between; /* LOGO NA ESQUERDA, BOTÃO NA DIREITA */
+    align-items: center; 
+}
+
+.logo { font-weight: 800; font-size: 1.4rem; color: var(--primary); letter-spacing: -1px; }
+
+.theme-toggle { 
+    background: var(--primary); 
+    color: white; 
+    border: none;
+    padding: 8px 16px; 
+    border-radius: 10px; 
+    font-weight: 600; 
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: 0.2s;
+}
+
+.theme-toggle:hover { opacity: 0.9; transform: translateY(-1px); }
+
+.container { max-width: 900px; margin: 0 auto; padding: 20px; }
+
+/* DASHBOARD CARDS */
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 20px 0; }
+.stat-card { background: var(--card); padding: 20px; border-radius: 16px; border: 1px solid var(--border); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+.income h3 { color: var(--success); }
+.expenses h3 { color: var(--danger); }
+
+/* BARRA DE PROGRESSO */
+.budget-card { background: var(--card); padding: 24px; border-radius: 20px; border: 1px solid var(--border); margin-bottom: 24px; }
+.progress-bar { background: var(--bg); height: 10px; border-radius: 50px; overflow: hidden; margin-top: 10px; }
+#progress-fill { background: var(--primary); height: 100%; width: 0%; transition: 0.5s; }
+
+/* GRÁFICO */
+.charts-grid { background: var(--card); padding: 20px; border-radius: 20px; border: 1px solid var(--border); height: 350px; margin-bottom: 24px; }
+
+/* POP-UP (MODAL) CENTRALIZADO */
+#modal.modal { 
+    display: flex !important;
+    position: fixed !important;
+    inset: 0 !important;
+    background: rgba(15, 23, 42, 0.8) !important;
+    backdrop-filter: blur(5px);
+    align-items: center;
+    justify-content: center;
+    z-index: 9999 !important;
+    padding: 20px;
+}
+#modal.modal.hidden { display: none !important; }
+
+.modal-content { 
+    background: var(--card); 
+    padding: 30px; 
+    border-radius: 24px; 
+    width: 100%; 
+    max-width: 400px;
+    animation: popup 0.3s ease-out;
+}
+@keyframes popup { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* BOTÕES E INPUTS */
+.btn { border: none; padding: 12px; border-radius: 10px; font-weight: 700; cursor: pointer; }
+.btn-save { background: var(--primary); color: white; width: 100%; margin-top: 15px; }
+.btn-cancel { background: none; color: var(--text-muted); width: 100%; margin-top: 10px; }
+.btn-export { background: var(--success); color: white; }
+
+.btn-edit { background: rgba(245, 158, 11, 0.1); color: var(--warning); padding: 6px 12px; margin-right: 5px; }
+.btn-del { background: rgba(244, 63, 94, 0.1); color: var(--danger); padding: 6px 12px; }
+
+.input-field { width: 100%; padding: 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; color: var(--text-main); margin-bottom: 12px; }
+
+/* TABELA */
+.history-card { background: var(--card); border-radius: 20px; border: 1px solid var(--border); overflow: hidden; }
+table { width: 100%; border-collapse: collapse; }
+th { background: var(--bg); padding: 12px 20px; text-align: left; font-size: 0.8rem; color: var(--text-muted); }
+td { padding: 15px 20px; border-bottom: 1px solid var(--border); }
+
+/* FAB */
+.fab { position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; border-radius: 18px; background: var(--primary); color: white; font-size: 2rem; border: none; box-shadow: 0 10px 15px rgba(99, 102, 241, 0.4); cursor: pointer; z-index: 99; }
+.history-card h3 { 
+    padding: 20px; 
+    font-weight: 700; 
+    border-bottom: 1px solid var(--border);
+    
+    /* Sistema de centralização total */
+    display: flex;
+    justify-content: center; 
+    align-items: center;
+    text-align: center;
+    width: 100%;}
